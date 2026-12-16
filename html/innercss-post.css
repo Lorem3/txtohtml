@@ -1,0 +1,25 @@
+a{
+    color: #60a5fa;
+}
+
+body{
+    max-width: 780px;
+    padding: 1em;
+}
+.maincard{
+    padding: 0px;
+}
+
+.logo{
+ 
+    display: inline-block;
+    /* background-image: url('//cdn.jsdelivr.net/npm/txto@1.5.7/txto.svg'); */
+    content: url('//cdn.jsdelivr.net/npm/txto@1.6.0/txto.svg');
+}
+
+.logo-sml{
+ 
+    display: inline-block;
+    /* background-image: url('//cdn.jsdelivr.net/npm/txto@1.5.7/txto.svg'); */
+    content: url('//cdn.jsdelivr.net/npm/txto@1.6.0/txto-small.svg');
+}

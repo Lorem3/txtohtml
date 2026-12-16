@@ -56,7 +56,14 @@ const minifyConfig = {
       var tmp = fs.readFileSync("./html/" + filename).toString();
       tmp = tmp.replace(/__MAIL_TTL_MINUTES__/g, mailTtlDisplay);
 
-      tmp = tmp.replace("</head>",`${innerCss}\n</head>`)
+      var pageCss = innerCss
+      if (jsname === "postdetail") {
+        pageCss = `
+  <style>
+  ${fs.readFileSync('./html/innercss-post.css').toString()}
+  </style>`
+      }
+      tmp = tmp.replace("</head>",`${pageCss}\n</head>`)
 
       tmp = await htmlminify(tmp, htmlconfig);
 
@@ -99,7 +106,7 @@ const minifyConfig = {
       const jsHash = crypto.createHash('sha256').update(js).digest('hex').substring(0, 16);
       const buildTime = new Date().toISOString();
       var html2 = tmp.replace("__JS__", `/* js:${jsHash} t:${buildTime} */\n(function(){${js}})()`);
-      if (html2.indexOf("</body>") !== -1 && html2.indexOf("data-txto-ui") === -1) {
+      if (jsname !== "postdetail" && html2.indexOf("</body>") !== -1 && html2.indexOf("data-txto-ui") === -1) {
         var ui = fs.readFileSync("./html/ui.js").toString();
         html2 = html2.replace("</body>", `<script data-txto-ui>\n${ui}\n</script>\n</body>`);
       }
