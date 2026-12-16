@@ -99,9 +99,21 @@ const minifyConfig = {
       const jsHash = crypto.createHash('sha256').update(js).digest('hex').substring(0, 16);
       const buildTime = new Date().toISOString();
       var html2 = tmp.replace("__JS__", `/* js:${jsHash} t:${buildTime} */\n(function(){${js}})()`);
+      if (html2.indexOf("</body>") !== -1 && html2.indexOf("data-txto-ui") === -1) {
+        var ui = fs.readFileSync("./html/ui.js").toString();
+        html2 = html2.replace("</body>", `<script data-txto-ui>\n${ui}\n</script>\n</body>`);
+      }
       fs.writeFileSync(`./${htmldis}/${jsname}.html`, html2);
     }else if(filename.length > '5' && filename.substring(filename.length - 5,filename.length) == '.html'){
-      fs.cpSync("./html/" + filename,'./dis/html/'+filename)
+      var copied = fs.readFileSync("./html/" + filename).toString();
+      if (!filename.startsWith("cfg-") && copied.indexOf("</head>") !== -1) {
+        copied = copied.replace("</head>", `${innerCss}\n</head>`);
+        if (copied.indexOf("</body>") !== -1 && copied.indexOf("data-txto-ui") === -1) {
+          var ui = fs.readFileSync("./html/ui.js").toString();
+          copied = copied.replace("</body>", `<script data-txto-ui>\n${ui}\n</script>\n</body>`);
+        }
+      }
+      fs.writeFileSync(`./${htmldis}/${filename}`, copied);
     }
   });
 })();

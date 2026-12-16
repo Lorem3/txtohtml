@@ -57,26 +57,48 @@
 </script>
 
 
-<body> <div class="maincard">
-	<h2><a class="logo" href="/">Txto</a>  </h2>
+<body>
+<div class="tx-shell">
+  <aside class="tx-side">
+    <a class="tx-brand" href="/">
+      <span class="tx-mark" aria-hidden="true">tx</span>
+      <span class="tx-brand-text"><strong>Txto</strong><small>Fast web pages</small></span>
+    </a>
+    <nav class="tx-nav" aria-label="Site">
+      <a href="/">Create</a>
+      <a href="/login">Account</a>
+      <a href="/my">My posts</a>
+      <a href="/tmpmail">Temp mail</a>
+      <a href="/how">How to use</a>
+      <a href="/about">About</a>
+    </nav>
+    <div class="tx-side-foot" id="currentdomain"></div>
+  </aside>
+  <div class="tx-main">
+    
+<div class="maincard">
+  <header class="tx-hero">
+    <p class="tx-kicker">Created</p>
+    <h1>Your page is ready</h1>
+    <p class="tx-lead">Save the edit code. It is the only way to change this page later.</p>
+  </header>
+  <div id="beforecreate" class="tx-success">
+    <section class="tx-panel" id="postsucc">
+      <h2>Edit code</h2>
+      <p>Your edit code: <text id="editcode"></text></p>
+      <h2>Page link</h2>
+      <p><a id="posturl" href="/"></a></p>
+      <h2>Edit link</h2>
+      <p><a id="editurl" href="/"></a></p>
+    </section>
+    <p><a class="tx-textlink" href="/">Create another page</a></p>
+  </div>
+</div>
 
-	<p style="text-align: right"  id="currentdomain"> </p>
-
-	<div id="beforecreate">
-	<p>Fast web pages for everybody.</p>
-	<a href="/about">What is Txto?</a> | <a href="/how">How to use Txto</a>
-	 
-	<div id="postsucc" >
-		<h2>You will need this code to change this txto:</h2>
-		<text >Your edit code: <text id="editcode"></text>  </text>
-		<h2>The link to your page is here:</h2>
-		<a  id="posturl" href="/"></a>
-		<h2>Edit your page here:</h2>
-		<a id="editurl" href="/"></a>
-	</div>
-
-	<p style="text-align: right"><a href="/"  class="logo-sml" >txto</a></p>
-</div></body>
+    
+  </div>
+</div>
+</body>
 <script>
     __JS__
 </script>

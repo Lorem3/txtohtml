@@ -63,60 +63,76 @@
 </script>
 
 
-<body> <div class="maincard">
-	<h1><a class="logo"  href="/">Txto</a></h1>
-	<div id="beforecreate">
-	<p>Fast web pages for everybody.</p>
-	<a href="/about">What is Txto?</a> | <a href="/how">How to use Txto</a>
-
-	<form id="create-a-Txto" method="post" action="/">
-		<label for="content-input">Content (required)</label>
-		<textarea class="text-input h20" id="content-input" name="content"></textarea>
-		<input type="hidden" name="action" value="createpost" />
-		
-		<fieldset id="adv-field"  >
-			<legend>Advanced options (optional)</legend>
-
-			<label for="custom-edit-code" >Custom edit code </label>
-			<input class="text-input" type="text" id="custom-edit-code" name="custom_edit_code" autocapitalize="none" value="">
-		</fieldset>
-
-		<fieldset id="meta-field"  >
-			<legend>Metadata (Twitter Card and more)</legend>
-			<label for="title-input">Page title (appears in browser tab and search results)</label>
-			<input class="text-input" type="text" id="title-input" name="title" value="">
-			<label for="author-input">Author (Twitter handle recommended)</label>
-			<input class="text-input" type="text" id="author-input" name="author" value="">
-			<label for="description-input">Description (under 200 chars)</label>
-			<textarea class="text-input" type="text" id="description-input" name="description"></textarea>
-		</fieldset>
-		
-		<label for="description-input">Edit code (required to save changes) </label>
-		<br>
-		<label for="description-input">If you logined and you own this post , input "123" </label>
-		<input class="text-input" type="text" id="ori-edit-code" name="ori-edit-code" value="">
-		
-		<p>
-			By continuing, you agree to the <a href="/terms">terms of service.</a>
-		</p>
-	
-		<button type="button"   id="submit" name="submit" value="Save and done">Save</button>
-		or
-		<button class="red" type="button"   id="delete" name="delete" value="Delete this post">Delete this post</button>
-	</form>
-   </div>
-
- 
-
-
-
-
-<div class="overlay" style="display: none;">
-    <div class="loader"></div>
-    <div class="close-btn" >&times;</div>
+<body>
+<div class="tx-shell">
+  <aside class="tx-side">
+    <a class="tx-brand" href="/">
+      <span class="tx-mark" aria-hidden="true">tx</span>
+      <span class="tx-brand-text"><strong>Txto</strong><small>Fast web pages</small></span>
+    </a>
+    <nav class="tx-nav" aria-label="Site">
+      <a href="/">Create</a>
+      <a href="/login">Account</a>
+      <a href="/my">My posts</a>
+      <a href="/tmpmail">Temp mail</a>
+      <a href="/how">How to use</a>
+      <a href="/about">About</a>
+    </nav>
+    <div class="tx-side-foot"><a href="/login">Login</a></div>
+  </aside>
+  <div class="tx-main">
+    
+<div class="maincard tx-compose">
+  <header class="tx-hero">
+    <p class="tx-kicker">Edit</p>
+    <h1>Update this page</h1>
+    <p class="tx-lead">Change the content, then save with the edit code.</p>
+  </header>
+  <div id="beforecreate">
+    <form id="create-a-Txto" method="post" action="/">
+      <div class="tx-editor">
+        <div class="tx-editor-bar"><label for="content-input">Content</label></div>
+        <textarea class="text-input h20" id="content-input" name="content"></textarea>
+      </div>
+      <input type="hidden" name="action" value="createpost" />
+      <div class="tx-split">
+        <fieldset id="adv-field">
+          <legend>Advanced options</legend>
+          <label for="custom-edit-code">Custom edit code</label>
+          <input class="text-input" type="text" id="custom-edit-code" name="custom_edit_code" autocapitalize="none" value="">
+        </fieldset>
+        <fieldset id="meta-field">
+          <legend>Metadata</legend>
+          <label for="title-input">Page title</label>
+          <input class="text-input" type="text" id="title-input" name="title" value="">
+          <label for="author-input">Author</label>
+          <input class="text-input" type="text" id="author-input" name="author" value="">
+          <label for="description-input">Description (under 200 chars)</label>
+          <textarea class="text-input" id="description-input" name="description"></textarea>
+        </fieldset>
+      </div>
+      <div class="tx-panel">
+        <label for="ori-edit-code">Edit code (required to save changes)</label>
+        <p class="tx-hint">If you are logged in and own this post, input "123".</p>
+        <input class="text-input" type="text" id="ori-edit-code" name="ori-edit-code" value="">
+      </div>
+      <p class="tx-legal">By continuing, you agree to the <a href="/terms">terms of service</a>.</p>
+      <div class="tx-actions">
+        <button type="button" id="submit" name="submit" value="Save and done">Save</button>
+        <button class="red" type="button" id="delete" name="delete" value="Delete this post">Delete this post</button>
+      </div>
+    </form>
+  </div>
 </div>
 
-</div></body>
+    
+    <div class="overlay" style="display: none;">
+      <div class="loader"></div>
+      <div class="close-btn">&times;</div>
+    </div>
+  </div>
+</div>
+</body>
 <script>
 	__JS__
 

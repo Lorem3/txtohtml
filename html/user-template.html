@@ -96,24 +96,43 @@
   gtag('js', new Date());
   gtag('config', 'G-ZRPJZGBBVY');
 </script>
-<body> <div class="maincard">
+<body>
+<div class="tx-shell">
+  <aside class="tx-side">
+    <a class="tx-brand" href="/">
+      <span class="tx-mark" aria-hidden="true">tx</span>
+      <span class="tx-brand-text"><strong>Txto</strong><small>Fast web pages</small></span>
+    </a>
+    <nav class="tx-nav" aria-label="Site">
+      <a href="/">Create</a>
+      <a href="/login">Account</a>
+      <a href="/my">My posts</a>
+      <a href="/tmpmail">Temp mail</a>
+      <a href="/how">How to use</a>
+      <a href="/about">About</a>
+    </nav>
+    <div class="tx-side-foot" id="currentdomain"></div>
+  </aside>
+  <div class="tx-main">
+    
+<div class="maincard">
+  <header class="tx-hero">
+    <p class="tx-kicker">Profile</p>
+    <h1>Posts</h1>
+  </header>
+  <h3 class="tx-section-title">Posts</h3>
+  <ul id="postlist"></ul>
+  <a id="showmore" name="submit">Load more</a>
+</div>
 
-	<h1><a class="logo" href="/">Txto</a> </h1>
-	<p style="text-align: right" id="currentdomain"> </p>
-
-	<p>Fast web pages for everybody.</p>
-	<a href="/about">What is Txto?</a> | <a href="/how">How to use Txto</a>
-
-	<h3>posts<h3>
-	<ul id="postlist">
-	</ul>
-	<a    id="showmore" name="submit"  >... more</a>
-
-	<div class="overlay" style="display: none;">
-		<div class="loader"></div>
-		<div class="close-btn" id="close-btn">&times;</div>
-	</div>
-</div></body>
+    
+    <div class="overlay" style="display: none;">
+      <div class="loader"></div>
+      <div class="close-btn">&times;</div>
+    </div>
+  </div>
+</div>
+</body>
 <script>
 	__JS__
 </script>

@@ -212,56 +212,68 @@
 </script>
 
 
-<body> <div class="maincard">
-	<h2 style="display: flex; justify-content: space-between; align-items: center; gap: 12px;">
-		<span style="display: inline-flex; align-items: center; gap: 8px;">
-			<a class="logo" href="/">Txto</a>
-			 <span>|</span>
-			<a href="https://shadowmail.netlify.app/">Temp mailbox</a>
-		</span>
-		<div style="text-align: right; float: none;" id="currentdomain"></div>
-	</h2>
-	<aside id="promo-area">
-		<aside class="tempmail-promo">
-			<div class="tempmail-promo-inner">
-				<img class="tempmail-promo-icon" src="//cdn.jsdelivr.net/npm/txto@1.6.1/tmpmail.webp" width="56" alt="Temp mail" decoding="async" />
-				<div>
-					<h3>Quiet Inbox. Private Life.</h3>
-					<p>Use a temporary address for sign-ups and verification links so your real inbox stays private and spam-free.</p>
-					<a class="tempmail-promo-cta" href="https://shadowmail.netlify.app/">Create Temp Mail</a>
-				</div>
-			</div>
-		</aside>
-		<aside class="ipaste-promo" style="display:none;">
-			<div class="ipaste-promo-inner">
-				<img class="ipaste-promo-icon" src="//cdn.jsdelivr.net/npm/txto@1.6.3/chameleon128.webp" width="56" alt="iPasteLite" decoding="async" />
-				<div>
-					<h3>iPasteLite — Mac Clipboard Manager</h3>
-					<p>Offline-first, end-to-end encrypted, feather-light, and blazingly fast. Your clipboard history stays on your Mac — no cloud, no tracking, no bloat.</p>
-					<a class="ipaste-promo-cta" href="https://github.com/iPasteLite/iPasteLite-Release/releases">Free Download</a>
-				</div>
-			</div>
-		</aside>
-	</aside>
-	<div id="beforecreate">
-	<p>Fast web pages for everybody.</p>
-	<!-- <p class="tipmsg">Posts inactive for 180 days will be deleted.</p> -->
-	<!-- <p class="tipmsg2">Make Love, Not War</p> -->
-	<!-- <p class="tipmsg  "><a href="https://lei.pages.dev/YesOrNo">Yes❗️or NO ❓</a></p> -->
-	
-
-	<h2>Create a Txto</h2>
-	<form id="create-a-Txto" method="post" action="/">
-		<label for="content-input">Content (required)</label> <details><summary > Markdown syntax supported
-		</summary>
-		<pre>
+<body>
+<div class="tx-shell">
+  <aside class="tx-side">
+    <a class="tx-brand" href="/">
+      <span class="tx-mark" aria-hidden="true">tx</span>
+      <span class="tx-brand-text"><strong>Txto</strong><small>Fast web pages</small></span>
+    </a>
+    <nav class="tx-nav" aria-label="Site">
+      <a href="/">Create</a>
+      <a href="/login">Account</a>
+      <a href="/my">My posts</a>
+      <a href="/tmpmail">Temp mail</a>
+      <a href="/how">How to use</a>
+      <a href="/about">About</a>
+    </nav>
+    <div class="tx-side-foot" id="currentdomain"></div>
+  </aside>
+  <div class="tx-main">
+    
+<div class="maincard tx-compose">
+  <header class="tx-hero">
+    <p class="tx-kicker">New page</p>
+    <h1>Write it. Share the link.</h1>
+    <p class="tx-lead">Fast web pages for everybody. Markdown is supported.</p>
+  </header>
+  <aside id="promo-area" class="tx-promos">
+    <aside class="tempmail-promo">
+      <div class="tempmail-promo-inner">
+        <img class="tempmail-promo-icon" src="//cdn.jsdelivr.net/npm/txto@1.6.1/tmpmail.webp" width="56" alt="Temp mail" decoding="async" />
+        <div>
+          <h3>Quiet Inbox. Private Life.</h3>
+          <p>Use a temporary address for sign-ups and verification links so your real inbox stays private and spam-free.</p>
+          <a class="tempmail-promo-cta" href="https://shadowmail.netlify.app/">Create Temp Mail</a>
+        </div>
+      </div>
+    </aside>
+    <aside class="ipaste-promo" style="display:none;">
+      <div class="ipaste-promo-inner">
+        <img class="ipaste-promo-icon" src="//cdn.jsdelivr.net/npm/txto@1.6.3/chameleon128.webp" width="56" alt="iPasteLite" decoding="async" />
+        <div>
+          <h3>iPasteLite — Mac Clipboard Manager</h3>
+          <p>Offline-first, end-to-end encrypted, feather-light, and blazingly fast. Your clipboard history stays on your Mac — no cloud, no tracking, no bloat.</p>
+          <a class="ipaste-promo-cta" href="https://github.com/iPasteLite/iPasteLite-Release/releases">Free Download</a>
+        </div>
+      </div>
+    </aside>
+  </aside>
+  <div id="beforecreate">
+    <form id="create-a-Txto" method="post" action="/">
+      <div class="tx-editor">
+        <div class="tx-editor-bar">
+          <label for="content-input">Content</label>
+          <details>
+            <summary>Markdown syntax</summary>
+            <pre>
 # Heading 1 = biggest heading
 ## Heading 2 = second biggest heading
 ...
 Two spaces (space bars) at the end of a line starts a new line.
 Return twice (leaving an empty line) starts a new paragraph.
 **bold** = bold font
-Links: [link to Txto](http://Txto.eu.org) 
+Links: [link to Txto](http://Txto.eu.org)
 Images*: ![Monkey selfie](http://i.imgur.com/FXSBf8c.jpg)
 Bulleted lists:
 - Bulleted item a
@@ -271,76 +283,71 @@ Numbered lists:
 1. Numbered item 1
 2. Numbered item 2
 3. Numbered item 3
-		</pre></details>
-		<textarea class="text-input h20" id="content-input" name="content" 
-placeholder='Markdown syntax supported
-'></textarea>
-		<input type="hidden" name="action" value="createpost" />
-		
-		<fieldset id="adv-field" style="display: none;">
-			<legend>Advanced options (optional)</legend>
-			<label for="custom-url-input">Custom URL (Letters, numbers, dashes. Goes after txto.eu.org/)</label>
-			<input class="text-input" type="text" id="custom-url-input" name="custom_url" value="" autocapitalize="none" >
-			<label for="custom-edit-code" >Custom edit code </label>
-			<input class="text-input" type="text" id="custom-edit-code" name="custom_edit_code" autocapitalize="none" value="">
-		</fieldset>
+            </pre>
+          </details>
+        </div>
+        <textarea class="text-input h20" id="content-input" name="content" placeholder="Markdown syntax supported"></textarea>
+      </div>
+      <input type="hidden" name="action" value="createpost" />
 
-		<fieldset id="meta-field" style="display: none;">
-			<legend>Metadata (Twitter Card and more)</legend>
-			<label for="title-input">Page title (appears in browser tab and search results)</label>
-			<input class="text-input" type="text" id="title-input" name="title" value="">
-			<label for="author-input">Author (Twitter handle recommended)</label>
-			<input class="text-input" type="text" id="author-input" name="author" value="" >
-			<label for="description-input">Description (under 200 chars)</label>
-			<textarea class="text-input" type="text" id="description-input" name="description"></textarea>
-		</fieldset>
-		<p>
-			By continuing, you agree to the <a href="/terms">terms of service.</a>
-		</p>
+      <fieldset id="adv-field" style="display: none;">
+        <legend>Advanced options</legend>
+        <label for="custom-url-input">Custom URL (letters, numbers, dashes)</label>
+        <input class="text-input" type="text" id="custom-url-input" name="custom_url" value="" autocapitalize="none">
+        <label for="custom-edit-code">Custom edit code</label>
+        <input class="text-input" type="text" id="custom-edit-code" name="custom_edit_code" autocapitalize="none" value="">
+      </fieldset>
 
-		<div><label>remove after:</label>
-			<input
-			  type="radio"
-			  id="expireTime1"
-			  name="expire"
-			  class="radio"
-			  value="0"
-			  />
-			<label class="radio-label" for="expireTime1">Never</label>
-	  
-			<input type="radio" class="radio" id="expireTime2" name="expire" value="1" />
-			<label  class="radio-label" for="expireTime2">1 day</label>
-			<input type="radio"  class="radio" id="expireTime3" name="expire" value="7" />
-			<label class="radio-label" for="expireTime3">7 days</label>
-	  
-			<input type="radio"  class="radio" id="expireTime4" name="expire" value="30" checked =true/>
-			<label  class="radio-label"for="expireTime4">30 days</label>
+      <fieldset id="meta-field" style="display: none;">
+        <legend>Metadata</legend>
+        <label for="title-input">Page title</label>
+        <input class="text-input" type="text" id="title-input" name="title" value="">
+        <label for="author-input">Author</label>
+        <input class="text-input" type="text" id="author-input" name="author" value="">
+        <label for="description-input">Description (under 200 chars)</label>
+        <textarea class="text-input" id="description-input" name="description"></textarea>
+      </fieldset>
 
-			<input type="radio"  class="radio" id="expireTime5" name="expire" value="180" />
-			<label class="radio-label" for="expireTime5">180 days</label>
-			<input type="radio"  class="radio" id="expireTime6" name="expire" value="365" />
-			<label  class="radio-label" for="expireTime6">365 days</label>
-		  </div>
-		<p></p>
-		<button  type="button"   id="showmore" name="submit" value="Show more options" > Show more options </button>
-		<p>
-		<button type="button"   id="submit" name="submit" value="Create Post" >Create Post</button>		
-	</form>
-	<a href="/about">What is Txto?</a> | <a href="/how">How to use Txto</a>
+      <div class="tx-expire">
+        <span class="tx-expire-label">Remove after</span>
+        <div class="tx-expire-options">
+          <input type="radio" id="expireTime1" name="expire" class="radio" value="0" />
+          <label class="radio-label" for="expireTime1">Never</label>
+          <input type="radio" class="radio" id="expireTime2" name="expire" value="1" />
+          <label class="radio-label" for="expireTime2">1 day</label>
+          <input type="radio" class="radio" id="expireTime3" name="expire" value="7" />
+          <label class="radio-label" for="expireTime3">7 days</label>
+          <input type="radio" class="radio" id="expireTime4" name="expire" value="30" checked="true" />
+          <label class="radio-label" for="expireTime4">30 days</label>
+          <input type="radio" class="radio" id="expireTime5" name="expire" value="180" />
+          <label class="radio-label" for="expireTime5">180 days</label>
+          <input type="radio" class="radio" id="expireTime6" name="expire" value="365" />
+          <label class="radio-label" for="expireTime6">365 days</label>
+        </div>
+      </div>
 
-	|
-	<a href="./post2#%7B%22title%22%3A%22suggestion%22%2C%22token%22%3A%22E5hzaA0kzOUDgulgrj6Y0bXYBKAESEcEcdmBZA9OmpWOpUWSyn0l7vRt4CLK0QjJgM2XH7CjZA24QTOvXnELxO1jO1hhnG1dNXAagpY%3D%22%7D">Suggestions</a>|
-	<a href="./status" id="statuslink">status</a>
-   </div>
- 
-
-	<div class="overlay" style="display: none;">
-		<div class="loader"></div>
-		<div class="close-btn">&times;</div>
-	</div>
-
+      <div class="tx-actions">
+        <button type="button" id="showmore" name="submit" value="Show more options">Show more options</button>
+        <button type="button" id="submit" name="submit" value="Create Post">Create Post</button>
+      </div>
+      <p class="tx-legal">By continuing, you agree to the <a href="/terms">terms of service</a>.</p>
+    </form>
+    <footer class="tx-foot">
+      <a href="/about">What is Txto?</a>
+      <a href="/how">How to use Txto</a>
+      <a href="./post2#%7B%22title%22%3A%22suggestion%22%2C%22token%22%3A%22E5hzaA0kzOUDgulgrj6Y0bXYBKAESEcEcdmBZA9OmpWOpUWSyn0l7vRt4CLK0QjJgM2XH7CjZA24QTOvXnELxO1jO1hhnG1dNXAagpY%3D%22%7D">Suggestions</a>
+      <a href="./status" id="statuslink">status</a>
+    </footer>
+  </div>
 </div>
 
+    
+    <div class="overlay" style="display: none;">
+      <div class="loader"></div>
+      <div class="close-btn">&times;</div>
+    </div>
+  </div>
+</div>
 </body>
 <script>
     __JS__

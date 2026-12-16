@@ -64,49 +64,66 @@
 </script>
 
 
-<body> <div class="maincard">
-	<h2><a  class="logo"  href="/">Txto</a>  <div style="text-align: right"  id="currentdomain"> </div> </h2>
-	<div id="beforecreate">
-	<p>Fast web pages for everybody.</p>
+<body>
+<div class="tx-shell">
+  <aside class="tx-side">
+    <a class="tx-brand" href="/">
+      <span class="tx-mark" aria-hidden="true">tx</span>
+      <span class="tx-brand-text"><strong>Txto</strong><small>Fast web pages</small></span>
+    </a>
+    <nav class="tx-nav" aria-label="Site">
+      <a href="/">Create</a>
+      <a href="/login">Account</a>
+      <a href="/my">My posts</a>
+      <a href="/tmpmail">Temp mail</a>
+      <a href="/how">How to use</a>
+      <a href="/about">About</a>
+    </nav>
+    <div class="tx-side-foot" id="currentdomain"></div>
+  </aside>
+  <div class="tx-main">
+    
+<div class="maincard tx-compose">
+  <header class="tx-hero">
+    <p class="tx-kicker">New page</p>
+    <h1>Create a Txto</h1>
+    <p class="tx-lead">Fast web pages for everybody.</p>
+  </header>
+  <div id="beforecreate">
+    <form id="create-a-Txto" method="post" action="/">
+      <div class="tx-editor">
+        <div class="tx-editor-bar"><label for="content-input" id="contentdesc">Content (required)</label></div>
+        <textarea class="text-input h20" id="content-input" name="content"></textarea>
+      </div>
+      <input type="hidden" name="action" value="createpost" />
+      <fieldset id="adv-field" style="display: none;">
+        <legend>Advanced options (optional)</legend>
+        <label for="custom-url-input">Custom URL (Letters, numbers, dashes. Goes after txto.eu.org/)</label>
+        <input class="text-input" type="text" id="custom-url-input" name="custom_url" value="" autocapitalize="none">
+        <label for="custom-edit-code">Custom edit code</label>
+        <input class="text-input" type="text" id="custom-edit-code" name="custom_edit_code" autocapitalize="none" value="">
+      </fieldset>
+      <div class="tx-actions">
+        <button type="button" id="submit" name="submit" value="Create Post">Create Post</button>
+      </div>
+    </form>
+    <footer class="tx-foot">
+      <a href="/about">What is Txto?</a>
+      <a href="/how">How to use Txto</a>
+      <span>If you want to manage your posts, <a href="/login">log in</a> first. You can also <a href="#" id="logout">log out</a>.</span>
+    </footer>
+    <p class="tx-hint">If you are logged in, your post URL will look like example.com/AccountName/posturl.</p>
+  </div>
+</div>
 
-	<h2>Create a Txto</h2>
-	<form id="create-a-Txto" method="post" action="/">
-		<label for="content-input" id="contentdesc">Content (required)</label>
-		<br>
-		<br>
-		<textarea class="text-input h20" id="content-input" name="content"></textarea>
-		<input type="hidden" name="action" value="createpost" />
-		
-		<fieldset id="adv-field" style="display: none;">
-			<legend>Advanced options (optional)</legend>
-			<label for="custom-url-input">Custom URL (Letters, numbers, dashes. Goes after txto.eu.org/)</label>
-			<input class="text-input" type="text" id="custom-url-input" name="custom_url" value="" autocapitalize="none" >
-			<label for="custom-edit-code" >Custom edit code </label>
-			<input class="text-input" type="text" id="custom-edit-code" name="custom_edit_code" autocapitalize="none" value="">
-		</fieldset>
- 
-		<p>
-		<button type="button"   id="submit" name="submit" value="Create Post" >Create Post</button>
-		
-		
-	</form>
-		<a href="/about">What is Txto?</a> | <a href="/how">How to use Txto</a>
-		<h5 >Note</h5>
-		If you want to easily manage your posts, you can <a href="/login">log in</a> first.</p>
-	you can also <a href="#" id="logout">log out</a>
-	   <p>
-		 if you logined,your post url will be like  exampl.com/AcountName/posturl
-	   </p>
-		
-   </div>
- 
-
-	<div class="overlay" style="display: none;">
-		<div class="loader"></div>
-		<div class="close-btn">&times;</div>
-	</div>
-
-</div></body>
+    
+    <div class="overlay" style="display: none;">
+      <div class="loader"></div>
+      <div class="close-btn">&times;</div>
+    </div>
+  </div>
+</div>
+</body>
 <script>
     __JS__
 </script>
